@@ -105,7 +105,7 @@
     S.cars.push({
       x: x + U.rand(-14, 14), y: -80,
       w: 40, h: 64,
-      vy: (fast ? 210 : 120) * (0.8 + S.speed * 0.35),
+      vy: (fast ? 190 : 110) * (0.8 + S.speed * 0.3),
       color: U.choice(colors),
       honked: false
     });
@@ -121,18 +121,19 @@
 
     // particles/floaters are updated by the engine; this is game logic
     if (S.mode !== 'play') {
-      if (inp.pressed('Space') || inp.pressed('Enter') || inp.pointer.justDown) {
-        if (S.mode === 'menu') { reset(); hideOverlay(); }
-        else if (S.mode === 'over') { reset(); hideOverlay(); }
+      var confirm = inp.pressed('Space') || inp.pressed('Enter') || inp.pressed('KeyP');
+      if (S.mode === 'paused') {
+        if (confirm) { S.mode = 'play'; hideOverlay(); }
+      } else if (confirm || inp.pointer.justDown) {
+        reset(); hideOverlay();
       }
-      if (S.mode === 'play') { /* unreachable */ }
       updateWorld(dt, true);
       return;
     }
 
     // pause
     if (inp.pressed('KeyP') || inp.pressed('Escape')) {
-      S.mode = 'menu';
+      S.mode = 'paused';
       showOverlay('PAUSED', 'Take a breath. The road waits.', 'Continue');
       return;
     }
@@ -164,7 +165,7 @@
 
     // spawning
     S.spawnCar -= dt;
-    if (S.spawnCar <= 0) { spawnCar(); S.spawnCar = U.rand(0.35, 0.8) / S.speed; }
+    if (S.spawnCar <= 0) { spawnCar(); S.spawnCar = U.rand(0.5, 1.0) / S.speed; }
     S.spawnParcel -= dt;
     if (S.spawnParcel <= 0) { spawnParcel(); S.spawnParcel = U.rand(0.9, 1.8); }
 
@@ -418,9 +419,7 @@
 
   // ------------------------------------------------------------ boot
   ui.button.addEventListener('click', function () {
-    if (S.mode === 'menu' && ui.title.textContent === 'PAUSED') {
-      S.mode = 'play'; hideOverlay(); return;
-    }
+    if (S.mode === 'paused') { S.mode = 'play'; hideOverlay(); return; }
     reset(); hideOverlay();
   });
   ui.sound.addEventListener('click', function () {

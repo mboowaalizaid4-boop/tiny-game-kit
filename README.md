@@ -64,5 +64,7 @@ keyboard/touch input already wired.
 MIT - use it, ship it, sell what you make with it. Attribution appreciated.
 Made by [Maf6](https://github.com/mboowaalizaid4-boop) in Kampala, Uganda.
 
-If the kit saves you time, you can support it at https://mboowaalizaid.gumroad.com -
-or hire me to build the game for you.
+If the kit saves you time:
+- Pro Pack ($9): https://mboowaalizaid.gumroad.com/l/rwhjw
+- Custom reskin ($49): https://mboowaalizaid.gumroad.com/l/cekjrf
+- Everything else: https://mboowaalizaid.gumroad.com

@@ -4,8 +4,11 @@
 no assets, no network. One `<script>` tag and you have a game loop, input, sound,
 particles, and save data.
 
-**Play the demo:** https://mboowaalizaid4-boop.github.io/tiny-game-kit/
-**Boda Rush** - dodge Kampala traffic, grab parcels, keep the combo.
+**Play the demos:** https://mboowaalizaid4-boop.github.io/tiny-game-kit/ (Boda Rush) ·
+https://mboowaalizaid4-boop.github.io/tiny-game-kit/games/kampala-stack.html (Kampala Stack)
+
+- **Boda Rush** - dodge Kampala traffic, grab parcels, keep the combo.
+- **Kampala Stack** - a one-button tower builder: drop floors, cut the overhang, chase perfect streaks.
 
 ## Why
 

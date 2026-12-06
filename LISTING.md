@@ -24,6 +24,7 @@ Everything below is paste-ready for a 5-minute publish in the evening.
 > The Pro Pack includes:
 > - gamekit.js - the full engine, commented
 > - Boda Rush - complete game source (~450 lines)
+- Kampala Stack - second complete game source (~250 lines)
 > - GUIDE.md - from empty canvas to shipped game
 > - COURSE.md - Boda Rush line by line: movement feel, difficulty curve, collision,
 >   combo economy and the juice checklist

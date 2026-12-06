@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Kampala Stack - a Tiny Arcade Kit game</title>
+<meta name="description" content="Kampala Stack: a one-button tower builder made with Tiny Arcade Kit, a zero-dependency HTML5 game engine. Play free in your browser." />
+<style>
+  :root { --bg:#120e1c; --panel:#1c1730; --line:#2e2748; --text:#f2eefc; --muted:#a99fc4; --gold:#ffd166; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:var(--bg); color:var(--text); }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    background: radial-gradient(1200px 600px at 50% -10%, #2a1d4a 0%, transparent 60%), radial-gradient(800px 500px at 90% 110%, #3a1f33 0%, transparent 55%), var(--bg); }
+  header { width:100%; max-width:560px; padding:18px 16px 8px; display:flex; align-items:baseline; gap:10px; }
+  header h1 { font-size:18px; margin:0; letter-spacing:.14em; }
+  header .tag { font-size:11px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; }
+  header .spacer { flex:1; }
+  header a { color:var(--gold); text-decoration:none; font-size:12px; border:1px solid #4a3f6b; padding:5px 10px; border-radius:999px; }
+  header a:hover { border-color:var(--gold); }
+  #hud { width:100%; max-width:560px; padding:6px 16px; display:flex; gap:18px; align-items:center; font-variant-numeric:tabular-nums; }
+  #hud .item { display:flex; flex-direction:column; line-height:1.1; }
+  #hud .label { font-size:9px; letter-spacing:.18em; color:var(--muted); text-transform:uppercase; }
+  #hud .value { font-size:18px; font-weight:800; }
+  #hud .combo .value { color:var(--gold); }
+  #stage { position:relative; width:100%; max-width:560px; padding:0 16px; }
+  #game { display:block; width:100%; border-radius:16px; border:1px solid var(--line); box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 0 6px rgba(255,209,102,.04); background:#1a1236; touch-action:none; }
+  #overlay { position:absolute; inset:16px; border-radius:16px; background:rgba(10,8,18,.72); backdrop-filter:blur(6px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center; padding:28px; transition:opacity .2s; }
+  #overlay.hidden { opacity:0; pointer-events:none; }
+  #overlayTitle { font-size:30px; font-weight:900; letter-spacing:.06em; margin:0; }
+  #overlaySub { color:var(--muted); margin:0; max-width:300px; line-height:1.5; }
+  #overlayBtn { margin-top:8px; background:var(--gold); color:#1a1236; border:0; font-weight:800; padding:12px 26px; border-radius:999px; font-size:15px; cursor:pointer; box-shadow:0 8px 24px rgba(255,209,102,.25); }
+  #overlayBtn:hover { transform:translateY(-1px); }
+  footer { width:100%; max-width:560px; padding:14px 16px 28px; color:var(--muted); font-size:12px; display:flex; gap:12px; flex-wrap:wrap; }
+  footer a { color:var(--muted); } footer a:hover { color:var(--gold); }
+  kbd { background:var(--panel); border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 6px; font-size:11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TINY ARCADE KIT</h1>
+  <span class="tag">demo · kampala stack</span>
+  <span class="spacer"></span>
+  <a href="https://github.com/mboowaalizaid4-boop/tiny-game-kit">source</a>
+</header>
+
+<div id="hud">
+  <div class="item"><span class="label">height</span><span class="value" id="hudScore">0</span></div>
+  <div class="item"><span class="label">best</span><span class="value" id="hudBest">0</span></div>
+  <div class="item combo"><span class="label">perfect streak</span><span class="value" id="hudCombo">–</span></div>
+</div>
+
+<div id="stage">
+  <canvas id="game" width="480" height="720" aria-label="Kampala Stack game canvas"></canvas>
+  <div id="overlay">
+    <h2 id="overlayTitle">KAMPALA STACK</h2>
+    <p id="overlaySub">Tap to drop. Line it up. Build the tallest tower.</p>
+    <button id="overlayBtn">Start building</button>
+  </div>
+</div>
+
+<footer>
+  <span>Drop: <kbd>Space</kbd> / tap · <a href="./index.html">play Boda Rush</a></span>
+  <span style="flex:1"></span>
+  <a href="https://mboowaalizaid.gumroad.com">support the kit</a>
+</footer>
+
+<script src="../gamekit.js"></script>
+<script src="kampala-stack.js"></script>
+</body>
+</html>
